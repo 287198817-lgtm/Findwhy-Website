@@ -18,7 +18,7 @@ export const Exhibitions: CollectionConfig = {
       required: true,
       unique: true,
       index: true,
-      validate: (value) => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)
+      validate: (value: unknown) => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)
         ? true
         : 'Use lowercase letters, numbers and single hyphens.',
     },
@@ -27,7 +27,7 @@ export const Exhibitions: CollectionConfig = {
     { name: 'description_zh', type: 'textarea' },
     { name: 'description_en', type: 'textarea' },
     { name: 'year', type: 'number', required: true, min: 1900, max: 9999,
-      validate: (value) => typeof value === 'number' && Number.isInteger(value) && value >= 1900 && value <= 9999
+      validate: (value: unknown) => typeof value === 'number' && Number.isInteger(value) && value >= 1900 && value <= 9999
         ? true
         : 'Enter a four-digit year of 1900 or later.',
     },
