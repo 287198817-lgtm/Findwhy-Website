@@ -12,6 +12,17 @@ export const payloadFetch = async <T>(path: string): Promise<T> => {
 		throw new Error(`Payload API request failed (${response.status}): ${normalizedPath}`);
 	}
 
+	if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'feature/exhibitions') {
+		const contentType = response.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase() ?? '';
+		if (contentType !== 'application/json' && !contentType.endsWith('+json')) {
+			const finalUrl = response.url ? new URL(response.url) : undefined;
+			const vercelLogin = finalUrl?.origin === 'https://vercel.com' && finalUrl.pathname === '/login';
+			throw new Error(
+				`Payload Preview returned non-JSON (status=${response.status}, redirected=${response.redirected}, vercelLogin=${vercelLogin}): ${normalizedPath.split('?')[0]}`,
+			);
+		}
+	}
+
 	return response.json() as Promise<T>;
 };
 
