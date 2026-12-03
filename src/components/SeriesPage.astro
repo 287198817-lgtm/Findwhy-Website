@@ -3,8 +3,16 @@ import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import ImageLightbox from './ImageLightbox.astro';
 import type { SeriesItem } from '../lib/payload/series';
 
-interface Props { series: SeriesItem }
-const { series } = Astro.props;
+interface Props {
+	series: SeriesItem;
+	active?: 'series' | 'about';
+	mediaLabel?: string;
+	locationZh?: string | null;
+	locationEn?: string | null;
+}
+const { series, active = 'series', mediaLabel = 'Series', locationZh, locationEn } = Astro.props;
+const metaEn = [series.year, locationEn || locationZh].filter(Boolean).join(' · ');
+const metaZh = [series.year, locationZh || locationEn].filter(Boolean).join(' · ');
 const videoItems = series.videos.map((video, index) => ({
 	type: 'video' as const,
 	url: video.src,
@@ -37,18 +45,18 @@ const lightboxImages = imageItems.map((image) => ({
 }));
 ---
 
-<PortfolioLayout title={`Findwhy — ${series.titleEn}`} description={series.descriptionEn} active="series">
+<PortfolioLayout title={`Findwhy — ${series.titleEn}`} description={series.descriptionEn} active={active}>
 	<article class="series-page">
 		<header class="series-intro">
 			<h1 class="translatable" data-en={series.titleEn} data-zh={series.titleZh}>{series.titleEn}</h1>
 			{(series.descriptionEn || series.descriptionZh) && <p class="description translatable" data-en={series.descriptionEn} data-zh={series.descriptionZh}>{series.descriptionEn}</p>}
-			{series.year && <p class="series-meta">{series.year}</p>}
+			{metaEn && <p class="series-meta translatable" data-en={metaEn} data-zh={metaZh}>{metaEn}</p>}
 		</header>
-		<section class="series-gallery" aria-label="Series media">
+		<section class="series-gallery" aria-label={`${mediaLabel} media`}>
 			{columns.map((column) => <div class="gallery-column">
 				{column.map((item) => item.type === 'image' ? (
 					<button class="media-button image-button" type="button" data-lightbox-index={item.lightboxIndex} aria-label={`View series image ${item.lightboxIndex + 1}`}>
-						<img src={item.url} srcset={item.srcSet} sizes={item.sizes} width={item.width} height={item.height} alt={`Series image ${item.lightboxIndex + 1}`} loading={item.order < 4 ? 'eager' : 'lazy'} decoding="async" />
+						<img src={item.url} srcset={item.srcSet} sizes={item.sizes} width={item.width} height={item.height} alt={`${mediaLabel} image ${item.lightboxIndex + 1}`} loading={item.order < 4 ? 'eager' : 'lazy'} decoding="async" />
 					</button>
 				) : (
 					<button class="media-button video-button" type="button" data-video-src={item.url} aria-label={`Play series video ${item.number}`}>
@@ -58,8 +66,8 @@ const lightboxImages = imageItems.map((image) => ({
 				))}
 			</div>)}
 		</section>
-		<ImageLightbox items={lightboxImages} triggerSelector=".series-gallery .image-button" ariaLabel="Series image viewer" />
-		<dialog class="media-dialog video-dialog" aria-label="Series video player">
+		<ImageLightbox items={lightboxImages} triggerSelector=".series-gallery .image-button" ariaLabel={`${mediaLabel} image viewer`} />
+		<dialog class="media-dialog video-dialog" aria-label={`${mediaLabel} video player`}>
 			<button class="dialog-close" type="button" aria-label="Close video player">CLOSE</button>
 			<video controls muted loop playsinline></video>
 		</dialog>
