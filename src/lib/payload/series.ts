@@ -2,7 +2,7 @@ import { payloadFetch, resolvePayloadMediaUrl } from './client';
 import { getImageUrls, type ImageUrls, type PayloadImage } from './media';
 
 interface PayloadVideo { url?: string | null; poster?: PayloadImage | number | string | null }
-interface PayloadSeries {
+export interface PayloadSeries {
 	id: number | string; slug: string; title_zh: string; title_en: string;
 	description_zh?: string | null; description_en?: string | null; year?: number | null;
 	cover?: PayloadImage | number | string | null;
@@ -34,7 +34,7 @@ const mediaUrl = (media: PayloadImage | PayloadVideo | number | string | null | 
 	return resolvePayloadMediaUrl(media.url);
 };
 
-const mapSeries = (document: PayloadSeries): SeriesItem => {
+export const mapSeries = (document: PayloadSeries): SeriesItem => {
 	const sourceImages = document.images?.length ? document.images : (document.gallery_images ?? []);
 	const imageMedia = sourceImages.map(getImageUrls).filter((image): image is ImageUrls => image !== null);
 	const images = imageMedia.map((image) => image.fullUrl);
