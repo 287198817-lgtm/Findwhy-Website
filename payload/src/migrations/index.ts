@@ -1,3 +1,4 @@
+import * as exhibitions from './20261203_100000_exhibitions';
 import * as migration_20260826_112408_baseline from './20260826_112408_baseline';
 import * as migration_20260827_161435_card_image_size from './20260827_161435_card_image_size';
 import * as migration_20260828_045233_web_video_architecture from './20260828_045233_web_video_architecture';
@@ -30,4 +31,5 @@ export const migrations = [
     down: migration_20260913_085713_images_filename_namespace_unique.down,
     name: '20260913_085713_images_filename_namespace_unique'
   },
+  { up: exhibitions.up, down: exhibitions.down, name: '20261203_100000_exhibitions' },
 ];

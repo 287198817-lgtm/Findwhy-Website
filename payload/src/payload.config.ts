@@ -13,6 +13,7 @@ import { WebVideos } from './collections/WebVideos'
 import { Illustrations } from './collections/Illustrations'
 import { Animations } from './collections/Animations'
 import { Series } from './collections/Series'
+import { Exhibitions } from './collections/Exhibitions'
 import { Projects } from './collections/Projects'
 import { About } from './globals/About'
 import { imagesRoutingStorage } from './storage/images/plugin'
@@ -28,7 +29,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Images, Videos, WebVideos, Illustrations, Animations, Series, Projects],
+  collections: [Users, Images, Videos, WebVideos, Illustrations, Animations, Series, Exhibitions, Projects],
   globals: [About],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
