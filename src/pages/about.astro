@@ -35,6 +35,17 @@ const serviceRows = Array.from(
 		{about.portrait && <img class="portrait" src={about.portraitPreviewUrl ?? about.portrait} srcset={about.portraitSrcSet} sizes={about.portraitSizes} alt="Findwhy surrounded by illustration work" width={about.portraitWidth} height={about.portraitHeight} />}
 	</section>
 
+	<section class="about-info exhibitions">
+		<div>
+			<h2 class="translatable" data-en="Exhibitions" data-zh="展览经历">Exhibitions</h2>
+			<ul>
+				{exhibitions.map((item) => (
+					<li><a class="translatable" href={item.href} data-en={item.en} data-zh={item.zh}>{item.en}</a></li>
+				))}
+			</ul>
+		</div>
+	</section>
+
 	<section class="about-info">
 		<div>
 			<h2 class="translatable" data-en={about.servicesTitleEn} data-zh={about.servicesTitleZh}>{about.servicesTitleEn}</h2>
@@ -51,18 +62,6 @@ const serviceRows = Array.from(
 			{about.xiaohongshuUrl && <p class="contact"><a class="translatable" href={about.xiaohongshuUrl} target="_blank" rel="noopener noreferrer" data-en="Xiaohongshu ↗" data-zh="小红书 ↗">Xiaohongshu ↗</a></p>}
 		</div>
 	</section>
-	{exhibitions.length > 0 && (
-		<section class="about-info exhibitions">
-			<div>
-				<h2 class="translatable" data-en="Exhibitions" data-zh="展览经历">Exhibitions</h2>
-				<ul>
-					{exhibitions.map((item) => (
-						<li><a class="translatable" href={item.href} data-en={item.en} data-zh={item.zh}>{item.en}</a></li>
-					))}
-				</ul>
-			</div>
-		</section>
-	)}
 </PortfolioLayout>
 
 <style>
@@ -70,7 +69,7 @@ const serviceRows = Array.from(
 	.about-copy { display: flex; flex-direction: column; gap: 24px; width: 673px; padding: 0; }
 	.about-copy p { margin: 0; font-size: 16px; line-height: 2; white-space: pre-wrap; }
 	.portrait { display: block; flex: 0 0 400px; width: 400px; height: auto; aspect-ratio: .7496; object-fit: cover; }
-	.about-info:has(+ .exhibitions) { min-height: 0; }
+
 	.about-info { display: flex; align-items: flex-start; gap: 80px; width: min(65%, 1248px); min-height: 538px; margin: 0 auto; padding: 80px; }
 	.about-info > div { flex: 1 1 0; min-width: 0; }
 	.about-info h2 { margin: 0 0 16px; font-size: 24px; line-height: 1.2; font-weight: 700; }
@@ -103,7 +102,7 @@ const serviceRows = Array.from(
 	.exhibitions li { font-size: 16px; line-height: 2; }
 	.exhibitions a:hover, .exhibitions a:focus-visible { text-decoration: underline; }
 	@media (max-width: 700px) {
-		.about-info:has(+ .exhibitions) { padding-bottom: 60px; }
+
 		.exhibitions li { font-size: 14px; }
 	}
 </style>
